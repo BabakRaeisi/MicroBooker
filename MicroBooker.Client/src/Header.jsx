@@ -2,7 +2,6 @@ import {
   FiArrowLeft,
   FiHome,
   FiLogOut,
-  FiSettings,
   FiUser,
 } from "react-icons/fi";
 import BrandMark from "./BrandMark";
@@ -41,10 +40,6 @@ const Header = ({ portal, onNavigate, onAuthOpen }) => {
             <button type="button" onClick={() => onNavigate("/")}>
               <FiHome />
               Explore
-            </button>
-            <button type="button" onClick={() => onNavigate("/admin")}>
-              <FiSettings />
-              For restaurants
             </button>
           </>
         )}

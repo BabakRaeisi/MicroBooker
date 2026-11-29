@@ -3,7 +3,7 @@
 Illustrative marketing photography, not photographs of registered restaurants. Both photos are offered under the Unsplash License.
 
 - [Luc Sauvage — Elegant restaurant interior](https://unsplash.com/photos/Jxt-cMgVrts)
-- [MChe Lee — Restaurant kitchen](https://unsplash.com/photos/Y_tMFA6KCcI)
+- [Franco Debartolo — Elegant restaurant dining area with plush seating and tables](https://unsplash.com/photos/elegant-restaurant-dining-area-with-plush-seating-and-tables-8yVzy_DL_eY)
 
 [Unsplash License](https://unsplash.com/license)
 
