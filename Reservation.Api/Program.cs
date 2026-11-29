@@ -191,6 +191,12 @@ using (var scope = app.Services.CreateScope())
                 Name = "ux_restaurant_table_number"
             }));
 
+    if (app.Environment.IsDevelopment() &&
+        app.Configuration.GetValue<bool>("DemoData:Enabled"))
+    {
+        await global::Reservation.Api.Seeding.DemoRestaurantSeeder.SeedAsync(database, app.Logger);
+    }
+
 
 }
 

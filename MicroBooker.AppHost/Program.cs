@@ -8,6 +8,7 @@ var kafka = builder.AddKafka("kafka");
 
 var reservationApi = builder
     .AddProject<Projects.Reservation_Api>("reservation-api")
+    .WithEnvironment("DemoData__Enabled", "true")
     .WithReference(redis)
     .WithReference(mongo)
     .WithReference(kafka)
