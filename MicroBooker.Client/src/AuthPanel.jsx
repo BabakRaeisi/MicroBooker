@@ -4,6 +4,7 @@ import { HospitalityImage } from "./HospitalityMedia";
 import { FiLock, FiUser, FiX } from "react-icons/fi";
 import { toast } from "react-toastify";
 import { login, register } from "./services/authApi";
+import { authErrorMessage } from "./services/authErrors";
 import { useAppContext } from "./context/AppContext";
 
 const emptyRegister = {
@@ -95,9 +96,7 @@ const AuthPanel = ({ audience = "customer", initialMode = "login", onClose }) =>
       );
 
       if (!token || !id || !role) {
-        throw new Error(
-          "Registration response is missing the JWT, user id, or account role.",
-        );
+        throw Object.assign(new Error("Registration response is missing authentication fields."), { code: "INVALID_AUTH_RESPONSE" });
       }
 
       localStorage.setItem("access_token", token);
@@ -117,7 +116,7 @@ const AuthPanel = ({ audience = "customer", initialMode = "login", onClose }) =>
       );
       onClose?.();
     } catch (error) {
-      toast.error(error.message || "Registration failed");
+      toast.error(authErrorMessage(error, "register"));
     } finally {
       setIsSubmitting(false);
     }
@@ -158,17 +157,13 @@ const AuthPanel = ({ audience = "customer", initialMode = "login", onClose }) =>
       const expectedRole = audience === "partner" ? "Partner" : "Customer";
 
       if (!token || !id || !role) {
-        throw new Error(
-          "Login response is missing the JWT, user id, or account role.",
-        );
+        throw Object.assign(new Error("Login response is missing authentication fields."), { code: "INVALID_AUTH_RESPONSE" });
       }
 
       if (role !== expectedRole) {
-        throw new Error(
-          expectedRole === "Partner"
-            ? "This is a customer account. Use a partner account to manage restaurants."
-            : "This is a partner account. Use a customer account to make reservations.",
-        );
+        throw Object.assign(new Error("Account role does not match the selected portal."), {
+          code: expectedRole === "Partner" ? "PARTNER_REQUIRED" : "CUSTOMER_REQUIRED",
+        });
       }
 
       localStorage.setItem("access_token", token);
@@ -183,7 +178,7 @@ const AuthPanel = ({ audience = "customer", initialMode = "login", onClose }) =>
       toast.success("Signed in");
       onClose?.();
     } catch (error) {
-      toast.error(error.message || "Login failed");
+      toast.error(authErrorMessage(error, "login"));
     } finally {
       setIsSubmitting(false);
     }

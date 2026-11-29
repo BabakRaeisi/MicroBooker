@@ -56,6 +56,9 @@ jobs:
       - name: Install
         run: npm ci
 
+      - name: Test auth error messages
+        run: node --test tests/authErrors.test.js
+
       - name: Build
         run: npm run build
 
