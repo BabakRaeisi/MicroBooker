@@ -6,10 +6,13 @@ import CustomerHome from "./CustomerHome";
 import BookingView from "./BookingView";
 import AdminView from "./AdminView";
 import AuthPanel from "./AuthPanel";
+import SiteFooter from "./SiteFooter";
+import "./hospitality.css";
 
 const App = () => {
   const [path, setPath] = useState(window.location.pathname);
-  const [authAudience, setAuthAudience] = useState(null);
+  const [auth, setAuth] = useState(null);
+  const openAuth = (audience, mode = "login") => setAuth({ audience, mode: mode === "register" ? "register" : "login" });
 
   useEffect(() => {
     const handlePopState = () => setPath(window.location.pathname);
@@ -37,35 +40,33 @@ const App = () => {
       <Header
         portal={isPartnerPortal ? "partner" : "customer"}
         onNavigate={navigate}
-        onAuthOpen={() =>
-          setAuthAudience(isPartnerPortal ? "partner" : "customer")
-        }
+        onAuthOpen={(mode) => openAuth(isPartnerPortal ? "partner" : "customer", mode)}
       />
 
       <main className="app-main">
         {isPartnerPortal ? (
           <AdminView
-            onAuthOpen={() => setAuthAudience("partner")}
+            onAuthOpen={(mode) => openAuth("partner", mode)}
             onViewRestaurant={(id) => navigate("/restaurant/" + id)}
           />
         ) : restaurantId ? (
           <BookingView
             restaurantId={restaurantId}
             onBack={() => navigate("/")}
-            onAuthOpen={() => setAuthAudience("customer")}
+            onAuthOpen={() => openAuth("customer")}
           />
         ) : (
           <CustomerHome
             onOpenRestaurant={(id) => navigate("/restaurant/" + id)}
+            onAuthOpen={(mode) => openAuth("customer", mode)}
+            onPartnerOpen={() => navigate("/admin")}
           />
         )}
       </main>
 
-      {authAudience && (
-        <AuthPanel
-          audience={authAudience}
-          onClose={() => setAuthAudience(null)}
-        />
+      <SiteFooter onNavigate={navigate} />
+      {auth && (
+        <AuthPanel key={auth.audience + ":" + auth.mode} audience={auth.audience} initialMode={auth.mode} onClose={() => setAuth(null)} />
       )}
 
       <ToastContainer

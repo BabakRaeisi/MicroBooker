@@ -10,6 +10,7 @@ import {
   FiTrash2,
   FiUsers,
 } from "react-icons/fi";
+import PartnerLanding from "./PartnerLanding";
 import { toast } from "react-toastify";
 import { formatClock, useAppContext } from "./context/AppContext";
 
@@ -264,41 +265,7 @@ const AdminView = ({ onAuthOpen, onViewRestaurant }) => {
   };
 
   if (!isLoggedIn) {
-    return (
-      <section className="partner-welcome">
-        <div className="partner-welcome-copy">
-          <span className="eyebrow">MicroBooker Partners</span>
-          <h1>Manage your restaurant, not your booking spreadsheet.</h1>
-          <p>
-            Create an owner account first. After signing in, you will set up
-            your restaurant details, weekly operating schedule, tables, and
-            seat capacities.
-          </p>
-          <button type="button" className="primary-button" onClick={onAuthOpen}>
-            <FiSettings />
-            Partner sign in or register
-          </button>
-        </div>
-
-        <div className="partner-feature-grid">
-          <article>
-            <FiSettings />
-            <strong>Restaurant setup</strong>
-            <span>Name, address, phone, operating days, and opening hours.</span>
-          </article>
-          <article>
-            <FiUsers />
-            <strong>Tables & seats</strong>
-            <span>Define every table and its seating capacity.</span>
-          </article>
-          <article>
-            <FiClipboard />
-            <strong>Reservations</strong>
-            <span>Review bookings and update reservation status.</span>
-          </article>
-        </div>
-      </section>
-    );
+    return <PartnerLanding onAuthOpen={onAuthOpen} />;
   }
 
   if (currentUser?.role !== "Partner") {

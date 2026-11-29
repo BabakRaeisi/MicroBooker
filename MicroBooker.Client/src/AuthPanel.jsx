@@ -1,4 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import BrandMark from "./BrandMark";
+import { HospitalityImage } from "./HospitalityMedia";
 import { FiLock, FiUser, FiX } from "react-icons/fi";
 import { toast } from "react-toastify";
 import { login, register } from "./services/authApi";
@@ -34,8 +36,28 @@ const normalizeRole = (value) => {
   return "";
 };
 
-const AuthPanel = ({ audience = "customer", onClose }) => {
-  const [mode, setMode] = useState("login");
+const AuthPanel = ({ audience = "customer", initialMode = "login", onClose }) => {
+  const [mode, setMode] = useState(initialMode);
+  const dialogRef = useRef(null);
+  const closeRef = useRef(onClose);
+  useEffect(() => { closeRef.current = onClose; }, [onClose]);
+  useEffect(() => {
+    const previous = document.activeElement;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const dialog = dialogRef.current;
+    dialog?.querySelector("button")?.focus();
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") closeRef.current?.();
+      if (event.key !== "Tab" || !dialog) return;
+      const items = [...dialog.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), a[href]")].filter((item) => item.getClientRects().length);
+      const first = items[0], last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => { document.removeEventListener("keydown", handleKeyDown); document.body.style.overflow = overflow; previous?.focus?.(); };
+  }, []);
   const [registerForm, setRegisterForm] = useState(emptyRegister);
   const [loginForm, setLoginForm] = useState(emptyLogin);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -170,23 +192,29 @@ const AuthPanel = ({ audience = "customer", onClose }) => {
   return (
     <div className="modal-backdrop" role="presentation" onMouseDown={onClose}>
       <section
-        className="auth-modal"
+        className="auth-modal hospitality-auth"
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
-        aria-label="Authentication"
+        aria-labelledby="auth-heading"
         onMouseDown={(event) => event.stopPropagation()}
       >
-        <button type="button" className="modal-close" onClick={onClose}>
+        <button type="button" className="modal-close" aria-label="Close authentication" onClick={onClose}>
           <FiX />
         </button>
 
+        <aside className="auth-story">
+          <HospitalityImage partner={audience === "partner"} />
+          <div className="auth-story-copy"><span className="eyebrow">{audience === "partner" ? "For restaurants" : "For diners"}</span><h2>{audience === "partner" ? "More time for your guests." : "Every good evening starts with a table."}</h2><p>{audience === "partner" ? "Manage your dining room and bookings from one place." : "Find your next dining spot and request a reservation."}</p></div>
+        </aside>
+        <div className="auth-content">
         <div className="auth-brand">
-          <div className="brand-mark">MB</div>
+          <BrandMark />
           <div>
             <span className="eyebrow">
               {audience === "partner" ? "MicroBooker Partners" : "MicroBooker"}
             </span>
-            <h2>
+            <h2 id="auth-heading">
               {mode === "login"
                 ? audience === "partner"
                   ? "Restaurant owner sign in"
@@ -198,6 +226,7 @@ const AuthPanel = ({ audience = "customer", onClose }) => {
           </div>
         </div>
 
+        <p className="auth-intro">{mode === "login" ? "Welcome back. Enter your account details to continue." : "A few details and you're ready to get started."}</p>
         {audience === "partner" && mode === "register" && (
           <p className="auth-context-note">
             Create an account for the person who will manage the restaurant.
@@ -331,6 +360,8 @@ const AuthPanel = ({ audience = "customer", onClose }) => {
             </button>
           </form>
         )}
+        <p className="auth-switch">{mode === "login" ? "New to MicroBooker?" : "Already have an account?"} <button type="button" onClick={() => setMode(mode === "login" ? "register" : "login")}>{mode === "login" ? "Create an account" : "Sign in"}</button></p>
+        </div>
       </section>
     </div>
   );

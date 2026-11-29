@@ -5,6 +5,7 @@ import {
   FiSettings,
   FiUser,
 } from "react-icons/fi";
+import BrandMark from "./BrandMark";
 import { useAppContext } from "./context/AppContext";
 
 const Header = ({ portal, onNavigate, onAuthOpen }) => {
@@ -18,7 +19,7 @@ const Header = ({ portal, onNavigate, onAuthOpen }) => {
         className="brand-button"
         onClick={() => onNavigate(isPartner ? "/admin" : "/")}
       >
-        <div className="brand-mark">MB</div>
+        <BrandMark />
         <div className="brand-copy">
           <strong>{isPartner ? "MicroBooker Partners" : "MicroBooker"}</strong>
           <span>
@@ -43,7 +44,7 @@ const Header = ({ portal, onNavigate, onAuthOpen }) => {
             </button>
             <button type="button" onClick={() => onNavigate("/admin")}>
               <FiSettings />
-              Restaurant partners
+              For restaurants
             </button>
           </>
         )}
@@ -62,10 +63,10 @@ const Header = ({ portal, onNavigate, onAuthOpen }) => {
             </button>
           </>
         ) : (
-          <button type="button" className="primary-button" onClick={onAuthOpen}>
-            <FiUser />
-            {isPartner ? "Partner sign in" : "Sign in"}
-          </button>
+          <>
+            <button type="button" className="ghost-button header-login" onClick={() => onAuthOpen("login")}>Sign in</button>
+            <button type="button" className="primary-button header-register" onClick={() => onAuthOpen("register")}>{isPartner ? "Become a partner" : "Join MicroBooker"}</button>
+          </>
         )}
       </div>
     </header>
