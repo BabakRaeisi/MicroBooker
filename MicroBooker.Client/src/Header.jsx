@@ -1,18 +1,17 @@
 import {
   FiArrowLeft,
   FiHome,
-  FiLogOut,
-  FiUser,
 } from "react-icons/fi";
 import BrandMark from "./BrandMark";
+import AccountMenu from "./AccountMenu";
 import { useAppContext } from "./context/AppContext";
 
 const Header = ({ portal, onNavigate, onAuthOpen }) => {
-  const { isLoggedIn, userName, handleLogout } = useAppContext();
+  const { isLoggedIn } = useAppContext();
   const isPartner = portal === "partner";
 
   return (
-    <header className={"app-header " + (isPartner ? "partner-header" : "")}>
+    <header className={"app-header" + (isPartner ? " partner-header" : "") + (isLoggedIn ? " signed-in-header" : "")}>
       <button
         type="button"
         className="brand-button"
@@ -47,16 +46,7 @@ const Header = ({ portal, onNavigate, onAuthOpen }) => {
 
       <div className="account-actions">
         {isLoggedIn ? (
-          <>
-            <div className="signed-in-user">
-              <FiUser />
-              <span>{userName || "Signed in"}</span>
-            </div>
-            <button type="button" className="ghost-button" onClick={handleLogout}>
-              <FiLogOut />
-              Sign out
-            </button>
-          </>
+          <AccountMenu key={portal} onNavigate={onNavigate} />
         ) : (
           <>
             <button type="button" className="ghost-button header-login" onClick={() => onAuthOpen("login")}>Sign in</button>

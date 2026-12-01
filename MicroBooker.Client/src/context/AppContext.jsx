@@ -138,7 +138,7 @@ export const AppProvider = ({ children }) => {
   const [userName, setUserName] = useState(storedName);
   const [currentUser, setCurrentUser] = useState(
     storedUserId
-      ? { id: storedUserId, name: storedName, email: "", role: storedRole }
+      ? { id: storedUserId, name: storedName, email: typeof storedPayload?.email === "string" ? storedPayload.email : "", role: storedRole }
       : null,
   );
 
