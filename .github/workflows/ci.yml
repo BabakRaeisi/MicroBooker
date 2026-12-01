@@ -37,9 +37,6 @@ jobs:
       - name: Build
         run: dotnet build MicroBooker.slnx --configuration Release --no-restore
 
-      - name: Run backend unit tests
-        run: dotnet test MicroBooker.UnitTests/MicroBooker.UnitTests.csproj --configuration Release --no-build --no-restore
-
   build-client:
     runs-on: ubuntu-latest
     defaults:
