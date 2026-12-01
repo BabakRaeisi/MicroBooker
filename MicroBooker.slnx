@@ -6,4 +6,5 @@
   <Project Path="MicroBooker.ServiceDefaults/MicroBooker.ServiceDefaults.csproj" />
   <Project Path="MicroBooker.StorageWorker/MicroBooker.StorageWorker.csproj" />
   <Project Path="Reservation.Api/Reservation.Api.csproj" />
+  <Project Path="MicroBooker.UnitTests/MicroBooker.UnitTests.csproj" />
 </Solution>
